@@ -131,9 +131,10 @@ export async function createVehicle(input: VehicleInput): Promise<AdminStoredVeh
     .maybeSingle();
   const slug = clash ? `${baseSlug}-${Math.random().toString(36).slice(2, 6)}` : baseSlug;
 
-  const { cost, costCurrency, ...rest } = input;
+  const { cost, costCurrency, doors, ...rest } = input;
   const insert: TablesInsert<"vehicles"> = {
     ...rest,
+    ...(doors !== undefined ? { doors } : {}),
     slug,
     cost: cost ?? null,
     cost_currency: costCurrency ?? null,
@@ -147,8 +148,11 @@ export async function updateVehicle(
   id: string,
   patch: Partial<VehicleInput>,
 ): Promise<AdminStoredVehicle> {
-  const { cost, costCurrency, ...rest } = patch;
-  const update: Partial<TablesInsert<"vehicles">> = { ...rest };
+  const { cost, costCurrency, doors, ...rest } = patch;
+  const update: Partial<TablesInsert<"vehicles">> = {
+    ...rest,
+    ...(doors !== undefined ? { doors } : {}),
+  };
   if ("cost" in patch) update.cost = cost ?? null;
   if ("costCurrency" in patch) update.cost_currency = costCurrency ?? null;
 
