@@ -10,103 +10,105 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
-      vehicles: {
+      site_content: {
         Row: {
+          data: NonNullable<Json>
           id: string
-          slug: string
-          type: string
-          brand: string
-          model: string
-          version: string
-          year: number
-          price: number
-          currency: string
-          km: number
-          fuel: string
-          transmission: string
-          engine: string
-          color: string
-          location: string
-          doors: number | null
-          images: Json
-          highlights: Json
-          featured: boolean
-          published: boolean
-          created_at: string
-          cost: number | null
-          cost_currency: string | null
+          updated_at: string
         }
+        ComputedFields: never
         Insert: {
+          data: NonNullable<Json>
           id?: string
-          slug: string
-          type: string
-          brand: string
-          model: string
-          version: string
-          year: number
-          price: number
-          currency: string
-          km: number
-          fuel: string
-          transmission: string
-          engine: string
-          color: string
-          location: string
-          doors?: number | null | undefined
-          images?: Json
-          highlights?: Json
-          featured?: boolean
-          published?: boolean
-          created_at?: string
-          cost?: number | null | undefined
-          cost_currency?: string | null | undefined
+          updated_at?: string
         }
         Update: {
+          data?: NonNullable<Json>
           id?: string
-          slug?: string
-          type?: string
-          brand?: string
-          model?: string
-          version?: string
-          year?: number
-          price?: number
-          currency?: string
-          km?: number
-          fuel?: string
-          transmission?: string
-          engine?: string
-          color?: string
-          location?: string
-          doors?: number | null | undefined
-          images?: Json
-          highlights?: Json
-          featured?: boolean
-          published?: boolean
-          created_at?: string
-          cost?: number | null | undefined
-          cost_currency?: string | null | undefined
+          updated_at?: string
         }
         Relationships: []
       }
-      site_content: {
+      vehicles: {
         Row: {
+          brand: string
+          color: string
+          cost: number | null
+          cost_currency: string | null
+          created_at: string
+          currency: string
+          doors: number | null
+          engine: string
+          featured: boolean
+          fuel: string
+          highlights: NonNullable<Json>
           id: string
-          data: Json
-          updated_at: string
+          images: NonNullable<Json>
+          km: number
+          location: string
+          model: string
+          price: number
+          published: boolean
+          slug: string
+          transmission: string
+          type: string
+          version: string
+          year: number
         }
+        ComputedFields: never
         Insert: {
+          brand: string
+          color: string
+          cost?: number | null
+          cost_currency?: string | null
+          created_at?: string
+          currency: string
+          doors?: number | null
+          engine: string
+          featured?: boolean
+          fuel: string
+          highlights?: NonNullable<Json>
           id?: string
-          data: Json
-          updated_at?: string
+          images?: NonNullable<Json>
+          km: number
+          location: string
+          model: string
+          price: number
+          published?: boolean
+          slug: string
+          transmission: string
+          type: string
+          version: string
+          year: number
         }
         Update: {
+          brand?: string
+          color?: string
+          cost?: number | null
+          cost_currency?: string | null
+          created_at?: string
+          currency?: string
+          doors?: number | null
+          engine?: string
+          featured?: boolean
+          fuel?: string
+          highlights?: NonNullable<Json>
           id?: string
-          data?: Json
-          updated_at?: string
+          images?: NonNullable<Json>
+          km?: number
+          location?: string
+          model?: string
+          price?: number
+          published?: boolean
+          slug?: string
+          transmission?: string
+          type?: string
+          version?: string
+          year?: number
         }
         Relationships: []
       }
